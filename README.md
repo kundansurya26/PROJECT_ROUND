@@ -3,11 +3,6 @@
 Groups marketplace listings of the same product, even when sellers write titles differently
 (typos, extra words, different word order, different casing).
 
-## How to run
-
-```
-python main.py
-```
 
 Python 3, standard library only. If `listings.csv` is missing, the script generates 500 fake listings
 (`id,title,price,true_product`) from 61 real-looking products. To use your own data, put a
@@ -38,13 +33,6 @@ Precision: 1.000  Recall: 1.000
 
 The generated data is fairly clean, so the perfect score will be lower on messy real data.
 
-## Known limitations
-
-- Brand words and colors are not typo-corrected; a misspelled brand ("Samsnug") lands in the "other" block and may be missed.
-- If a seller leaves out the storage or color, the listing will not match the ones that include it (strict rule, chosen to avoid wrong merges).
-- Attribute rules are hand-written for electronics; other categories (clothes, books) need their own rules.
-- Same storage written in different units (1TB vs 1024GB) is treated as different.
-- Pairwise comparison inside a brand block is O(n^2); fine for 500 listings, not for millions.
 
 ## Design note: 20 million listings, 100,000 new per day
 
